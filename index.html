@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>スイーツ・キャッチ (Sweet Catch Party!)</title>
+  <meta name="description" content="パステルカラーのかわいいブラウザゲーム！ドーナツやイチゴをキャッチしてフィーバータイムを目指そう！">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app-container">
+    <div class="game-wrapper">
+      
+      <!-- HUD Top Bar -->
+      <div class="hud-bar">
+        <div class="hud-pill" id="score-display">
+          <span class="label">SCORE</span>
+          <span id="score-val">0</span>
+        </div>
+
+        <div class="hud-pill" id="hearts-display">
+          <span id="hearts-val">❤️❤️❤️</span>
+        </div>
+
+        <div class="hud-controls">
+          <button class="icon-btn" id="btn-collection" title="おかし図鑑">📖</button>
+          <button class="icon-btn" id="btn-sound" title="音量切替">🔊</button>
+          <button class="icon-btn" id="btn-pause" title="一時停止">⏸️</button>
+        </div>
+      </div>
+
+      <!-- Fever Meter Bottom -->
+      <div class="fever-container">
+        <div class="fever-fill" id="fever-fill"></div>
+        <div class="fever-text" id="fever-text">FEVER METER</div>
+      </div>
+
+      <!-- Main Game Canvas -->
+      <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+      <!-- Modal: Start Screen -->
+      <div class="modal-overlay" id="modal-start">
+        <div class="modal-card">
+          <h1 class="game-title">✨ スイーツ・キャッチ ✨</h1>
+          <p class="title-sub">あま〜いお菓子をたくさんキャッチしよう！</p>
+          
+          <div style="font-weight:700; font-size:0.95rem; color:#555; margin-top:6px;">キャラクターをえらんでね</div>
+          <div class="character-select">
+            <div class="char-option selected" data-char="bunny" id="char-bunny">🐰</div>
+            <div class="char-option" data-char="cat" id="char-cat">🐱</div>
+            <div class="char-option" data-char="bear" id="char-bear">🐻</div>
+          </div>
+
+          <button class="cute-btn" id="btn-start">
+            <span>START!</span> 🍓
+          </button>
+
+          <div class="controls-hint">
+            💡 マウス・タッチ または 左右キー [←][→] で移動
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Pause Screen -->
+      <div class="modal-overlay hidden" id="modal-pause">
+        <div class="modal-card">
+          <h2 class="game-title">PAUSED</h2>
+          <p class="title-sub">ちょっとひとやすみ ☕</p>
+          <button class="cute-btn" id="btn-resume">つづける ▶</button>
+          <button class="cute-btn secondary-btn" id="btn-restart-pause">さいしょから 🔄</button>
+        </div>
+      </div>
+
+      <!-- Modal: Game Over Screen -->
+      <div class="modal-overlay hidden" id="modal-gameover">
+        <div class="modal-card">
+          <h2 class="game-title">GAME OVER</h2>
+          <p class="title-sub">たくさん集められたかな？</p>
+          
+          <div style="background: rgba(255,255,255,0.7); padding: 12px 24px; border-radius: 20px; width: 100%;">
+            <div style="font-size: 1.1rem; font-weight: 700; color: #555;">今回のスコア</div>
+            <div style="font-size: 2.2rem; font-weight: 800; color: #ff7675;" id="final-score">0</div>
+            <div style="font-size: 0.9rem; font-weight: 700; color: #fdcb6e; margin-top: 4px;" id="high-score-display">ハイスコア: 0</div>
+          </div>
+
+          <button class="cute-btn" id="btn-retry">もういちど遊ぶ 🍓</button>
+          <button class="cute-btn secondary-btn" id="btn-gameover-collection">おかし図鑑をみる 📖</button>
+        </div>
+      </div>
+
+      <!-- Modal: Sweet Collection Book -->
+      <div class="modal-overlay hidden" id="modal-collection">
+        <div class="modal-card" style="max-width: 540px;">
+          <h2 class="game-title">📖 おかし図鑑</h2>
+          <p class="title-sub">キャッチしたお菓子のコレクション！</p>
+          
+          <div class="collection-grid" id="collection-grid">
+            <!-- Dynamic Slots created in game.js -->
+          </div>
+
+          <button class="cute-btn secondary-btn" id="btn-close-collection">とじる</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

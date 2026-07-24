@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap');
+
+:root {
+  --bg-gradient-1: #ffeaa7;
+  --bg-gradient-2: #fab1a0;
+  --bg-gradient-3: #ff7675;
+  --bg-gradient-4: #fd79a8;
+  --primary-pink: #ff7675;
+  --accent-yellow: #fdcb6e;
+  --accent-mint: #55efc4;
+  --accent-blue: #74b9ff;
+  --accent-purple: #a29bfe;
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --shadow-color: rgba(235, 115, 137, 0.35);
+  --text-color: #2d3436;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: 'Fredoka', 'M PLUS Rounded 1c', sans-serif;
+  background: linear-gradient(135deg, #ffeaa7 0%, #fab1a0 35%, #fd79a8 70%, #a29bfe 100%);
+  background-size: 300% 300%;
+  animation: gradientBG 15s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: var(--text-color);
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* App Container */
+#app-container {
+  position: relative;
+  width: 100vw;
+  max-width: 860px;
+  height: 100vh;
+  max-height: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+/* Game Canvas Box */
+.game-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(180deg, #eef9ff 0%, #ffeef5 100%);
+  border-radius: 28px;
+  box-shadow: 
+    0 16px 36px var(--shadow-color),
+    0 0 0 8px rgba(255, 255, 255, 0.8),
+    inset 0 4px 12px rgba(255, 255, 255, 0.9);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* HUD Overlay */
+.hud-bar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.hud-pill {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  padding: 8px 16px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #ff5252;
+}
+
+.hud-pill .label {
+  font-size: 0.85rem;
+  color: #888;
+  font-weight: 600;
+}
+
+.hud-controls {
+  pointer-events: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 2px solid #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.icon-btn:hover {
+  transform: scale(1.1);
+  background: #ffffff;
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* Fever Bar in HUD */
+.fever-container {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  max-width: 320px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 50px;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.fever-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff7675, #fdcb6e, #55efc4, #74b9ff, #a29bfe);
+  background-size: 200% 200%;
+  animation: feverGradient 2s linear infinite;
+  border-radius: 50px;
+  transition: width 0.3s ease;
+}
+
+@keyframes feverGradient {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.fever-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #d63031;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+  letter-spacing: 1px;
+}
+
+/* Modal Overlay Base */
+.modal-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 240, 245, 0.75);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+  text-align: center;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+  display: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Cute Card Styling */
+.modal-card {
+  background: var(--card-bg);
+  border-radius: 32px;
+  padding: 30px 36px;
+  box-shadow: 
+    0 20px 40px var(--shadow-color),
+    0 0 0 6px rgba(255, 255, 255, 0.9);
+  max-width: 480px;
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: bounceIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.game-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, #ff7675, #fd79a8, #a29bfe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 10px rgba(255, 118, 117, 0.2);
+  margin-bottom: 4px;
+}
+
+.title-sub {
+  font-size: 1rem;
+  color: #636e72;
+  font-weight: 600;
+}
+
+.cute-btn {
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  padding: 14px 36px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff7675 0%, #fd79a8 100%);
+  box-shadow: 0 8px 0 #d63031, 0 12px 20px rgba(255, 118, 117, 0.4);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cute-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 0 #d63031, 0 14px 24px rgba(255, 118, 117, 0.5);
+}
+
+.cute-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 #d63031, 0 4px 8px rgba(255, 118, 117, 0.4);
+}
+
+.secondary-btn {
+  background: linear-gradient(135deg, #74b9ff 0%, #a29bfe 100%);
+  box-shadow: 0 8px 0 #0984e3, 0 12px 20px rgba(116, 185, 255, 0.4);
+}
+
+.secondary-btn:hover {
+  box-shadow: 0 10px 0 #0984e3, 0 14px 24px rgba(116, 185, 255, 0.5);
+}
+
+.secondary-btn:active {
+  box-shadow: 0 2px 0 #0984e3, 0 4px 8px rgba(116, 185, 255, 0.4);
+}
+
+/* Character Selector */
+.character-select {
+  display: flex;
+  gap: 16px;
+  margin: 10px 0;
+}
+
+.char-option {
+  width: 70px;
+  height: 70px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 3px solid #dfe6e9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.char-option.selected {
+  border-color: var(--primary-pink);
+  transform: scale(1.15);
+  box-shadow: 0 8px 16px rgba(255, 118, 117, 0.3);
+  background: #fff0f3;
+}
+
+/* Collection Grid */
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.sweet-item-slot {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 2px dashed #b2bec3;
+  opacity: 0.5;
+  transition: all 0.2s ease;
+}
+
+.sweet-item-slot.unlocked {
+  border-style: solid;
+  border-color: #fdcb6e;
+  opacity: 1;
+  background: #fffdf0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.sweet-icon {
+  font-size: 2rem;
+}
+
+.sweet-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #636e72;
+  margin-top: 4px;
+}
+
+.sweet-count {
+  font-size: 0.7rem;
+  color: #ff7675;
+  font-weight: 800;
+}
+
+/* Controls Hint Footer */
+.controls-hint {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: #636e72;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.6);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
